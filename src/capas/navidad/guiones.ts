@@ -8,7 +8,10 @@ const apagada = () => html.classList.contains('sin-navidad');
 export function iniciarCapa(sitio: Sitio) {
   const papel = document.getElementById('papel');
   if (papel && html.classList.contains('con-papel')) {
-    import('./papel').then(({ iniciarPapel }) => iniciarPapel(papel, { quieto: sitio.quieto, alAbrir: () => sitio.medir('abrir_papel') }));
+    import('./papel').then(
+      ({ iniciarPapel }) => iniciarPapel(papel, { quieto: sitio.quieto, alAbrir: () => sitio.medir('abrir_papel') }),
+      () => html.classList.remove('con-papel'), // si su programa no baja, el papel no se queda tapando la página
+    );
   } else papel?.remove();
 
   colores(sitio);

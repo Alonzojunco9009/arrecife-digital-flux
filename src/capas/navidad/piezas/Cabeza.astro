@@ -2,6 +2,9 @@
 // Seguro del navegador: si la publicación automática se retrasa, la página se cuida sola.
 //   17-dic 00:00 → se esconde la oferta · 26-dic 00:00 → se esconden los adornos y el papel.
 // También decide si sale el papel: una vez por visita, sólo en el inicio y nunca a quien llega de un buscador.
+// Mientras llega el programa del papel (papel.ts), este guion escucha: si alguien toca, desliza, mueve la
+// rueda o aprieta una tecla, lo anota en window.__papel para que el papel se abra en cuanto el programa llegue.
+// Si el programa tarda 1.5 s más, el papel se va sin romperse. Si a los 8 s no ha llegado, también.
 import { MODO } from '../../../ajustes';
 import cfg from '../../../../sitio.config.json';
 
@@ -9,10 +12,19 @@ interface Props { papel?: boolean }
 const { papel = false } = Astro.props;
 const oferta = MODO === 'navidad' ? Date.parse(cfg.finOferta) : 0;
 const fin = Date.parse(cfg.regreso);
+const conPapel = [
+  "try{var q=/[?&]papel\\b/.test(location.search);",
+  "if(q||(!sessionStorage.papel&&!/\\/\\/([^/]*\\.)?(google|bing|duckduckgo)\\./.test(document.referrer))){",
+  "c.add('con-papel');",
+  "var E=['pointerdown','wheel','keydown'],",
+  "P=window.__papel={quiere:false,desde:t,quitar:function(){E.forEach(function(k){removeEventListener(k,f,true)})}},",
+  "v=function(){if(d.dataset.papel)return;try{sessionStorage.papel='1'}catch(e){}var p=document.getElementById('papel');p&&p.classList.add('se-va');setTimeout(function(){d.dataset.papel||c.remove('con-papel')},400)},",
+  "f=function(e){if(e.type=='wheel'?e.deltaY<=0:e.type=='keydown'&&!/^(Enter| |Escape|ArrowDown|PageDown|End)$/.test(e.key))return;if(e.type!='pointerdown')e.preventDefault();P.quiere=true;P.quitar();setTimeout(v,1500)};",
+  "E.forEach(function(k){addEventListener(k,f,{capture:true,passive:false})});",
+  "setTimeout(v,8000)}}catch(e){}",
+].join('');
 const codigo = `(function(d,t){var c=d.classList;${oferta ? `if(t>=${oferta})c.add('sin-oferta');` : "c.add('sin-oferta');"}if(t>=${fin}){c.add('sin-navidad');return}${
-  papel
-    ? `try{var q=/[?&]papel\\b/.test(location.search);if(q||(!sessionStorage.papel&&!/\\/\\/([^/]*\\.)?(google|bing|duckduckgo)\\./.test(document.referrer))){c.add('con-papel');setTimeout(function(){d.dataset.papel||c.remove('con-papel')},8000)}}catch(e){}`
-    : ''
+  papel ? conPapel : ''
 }})(document.documentElement,Date.now())`;
 ---
 <script is:inline set:html={codigo}></script>

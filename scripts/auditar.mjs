@@ -133,15 +133,40 @@ try {
       await dedo('touchStart', 195, 330);
       for (let i = 1; i <= 4; i++) { await dedo('touchMove', 195, 330 + i * 8); await espera(16); }
       await dedo('touchEnd');
-      await espera(700);
-      prueba('papel: si lo jalan poquito, regresa', await ev("!!document.getElementById('papel')"));
+      prueba('papel: un jalón corto también lo abre', await hasta(papelAbierto, 4000));
+      await n.ir(`${s.url}/`, { listo: false });
+      await espera(500);
+      prueba('papel: no vuelve a salir en la misma visita', !(await ev("document.documentElement.classList.contains('con-papel')")));
+      await n.ir(`${s.url}/?papel`, { listo: false });
+      await hasta(papelPuesto, 5000);
       await dedo('touchStart', 195, 330);
       for (let i = 1; i <= 24; i++) { await dedo('touchMove', 195, 330 + i * 17); await espera(16); }
       await dedo('touchEnd');
       prueba('papel: se abre al jalarlo', await hasta(papelAbierto, 4000));
-      await n.ir(`${s.url}/`, { listo: false });
-      await espera(500);
-      prueba('papel: no vuelve a salir en la misma visita', !(await ev("document.documentElement.classList.contains('con-papel')")));
+      await n.ir(`${s.url}/?papel`, { listo: false });
+      await hasta(papelPuesto, 5000);
+      await dedo('touchStart', 195, 650);
+      for (let i = 1; i <= 8; i++) { await dedo('touchMove', 195, 650 - i * 40); await espera(16); }
+      await dedo('touchEnd');
+      prueba('papel: deslizar hacia arriba también lo abre', await hasta(papelAbierto, 4000));
+      // Red lenta: el programa del papel llega tarde. Un toque temprano no se pierde y nada se queda trabado.
+      const detenidos = [];
+      const quitaRetraso = n.oir((d) => { if (d.method === 'Fetch.requestPaused') detenidos.push(d.params.requestId); });
+      await n.cdp('Network.setCacheDisabled', { cacheDisabled: true });
+      await n.cdp('Fetch.enable', { patterns: [{ urlPattern: '*/_astro/papel.*' }] });
+      await n.cdp('Page.navigate', { url: 'about:blank' });
+      await espera(40);
+      await n.cdp('Page.navigate', { url: `${s.url}/?papel` });
+      await hasta("document.documentElement.classList.contains('con-papel') && !!document.getElementById('papel')", 5000);
+      const sinPrograma = await ev('!document.documentElement.dataset.papel');
+      await dedo('touchStart', 195, 420);
+      await dedo('touchEnd');
+      prueba('papel: si su programa tarda, un toque temprano igual lo quita', sinPrograma && (await hasta("!document.documentElement.classList.contains('con-papel')", 2600)), { sinPrograma });
+      for (const id of detenidos) await n.cdp('Fetch.continueRequest', { requestId: id }).catch(() => 0);
+      await n.cdp('Fetch.disable');
+      await n.cdp('Network.setCacheDisabled', { cacheDisabled: false });
+      quitaRetraso();
+      prueba('papel: cuando su programa llega tarde, no traba la página', await hasta(papelAbierto, 3000));
       await n.ir(`${s.url}/?papel`, { listo: false });
       await hasta(papelPuesto, 5000);
       await tecla('Enter');

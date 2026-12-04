@@ -1,13 +1,22 @@
 // El papel que tapa la entrada y se jala para abrirse. Las cuentas son las del video.
-import { cl, ei, eio, eo, hacerHoja, le, ruido, ruta, sm, tono, tr, type Hoja, type Punto } from './lienzo';
+// Cualquier gesto lo abre: un toque, jalarlo (poco o mucho), deslizar hacia arriba o de lado, la rueda o una tecla.
+import { cl, ei, eio, hacerHoja, le, ruido, ruta, sm, tono, tr, type Hoja, type Punto } from './lienzo';
 
 const QUIETO = 0.95; // empieza el jalón
 const JALADO = 2.3; // hasta aquí lo lleva el dedo
 const FIN = 2.9; // la página queda a la vista
+const ESPERA = 6000; // si nadie lo toca, se abre solo: a los 6 s de que salió
 const n = ruido(41);
 
 const cadaDos = (p: Punto[]) => p.filter((_, i) => i % 2 === 0 || i === p.length - 1);
 const cuanto = (h: number) => ei(tr(h, 0.95, 1.35)) * 0.25 + 0.75 * eio(tr(h, 1, 2.3));
+
+declare global {
+  interface Window {
+    /** Lo deja el guion de la cabeza (Cabeza.astro): si alguien quiso abrirlo antes de que llegara este programa y desde cuándo se ve. */
+    __papel?: { quiere: boolean; desde: number; quitar: () => void };
+  }
+}
 
 interface Opciones {
   quieto: boolean;
@@ -16,6 +25,13 @@ interface Opciones {
 
 export function iniciarPapel(raiz: HTMLElement, { quieto, alAbrir }: Opciones) {
   const html = document.documentElement;
+  const temprano = window.__papel;
+  temprano?.quitar();
+  // El seguro de la cabeza ya quitó el papel porque este programa tardó: no se bloquea nada.
+  if (!html.classList.contains('con-papel')) {
+    raiz.remove();
+    return;
+  }
   html.dataset.papel = 'si';
   const foto = raiz.querySelector('img')!;
   const lienzo = raiz.querySelector('canvas')!;
@@ -30,21 +46,26 @@ export function iniciarPapel(raiz: HTMLElement, { quieto, alAbrir }: Opciones) {
   let HP = 1500;
   let esc = 1;
   let hoja: Hoja | null = null;
-  let estado: 'quieto' | 'jala' | 'regresa' | 'abre' | 'fin' = 'quieto';
+  let estado: 'quieto' | 'jala' | 'abre' | 'fin' = 'quieto';
   let h = QUIETO;
   let hIni = QUIETO;
   let tIni = 0;
   let dedo = 0;
+  let x0 = 0;
   let y0 = 0;
-  let movio = 0;
   let sucio = true;
   let fina = true;
+  let listoYa = false; // la foto del papel ya se puede dibujar
+  let pedido = false; // alguien quiso abrirlo antes de que la foto estuviera lista
+  let medida = '';
+  let reloj = 0;
   const nace = performance.now();
 
   /** Medidas de la pantalla. Quieto se dibuja con todo el detalle; en movimiento, con menos. */
   function medir(conDetalle: boolean) {
     const vw = raiz.clientWidth;
     const vh = raiz.clientHeight;
+    medida = `${vw}x${vh}`;
     esc = etiqueta.offsetWidth / 240 || 1;
     W = (2 * vw) / esc;
     HP = (2 * vh) / esc;
@@ -53,6 +74,8 @@ export function iniciarPapel(raiz: HTMLElement, { quieto, alAbrir }: Opciones) {
     const r = Math.min(devicePixelRatio || 1, tope, Math.sqrt((conDetalle ? 5.2e6 : 1.3e6) / (vw * vh)));
     lienzo.width = Math.round(vw * r);
     lienzo.height = Math.round(vh * r);
+    // Suelta la memoria de las hojas de antes: el iPhone la cuenta y, si se junta, deja el lienzo en blanco.
+    if (hoja) for (const c of [hoja.cara, hoja.reverso]) c.width = c.height = 0;
     hoja = hacerHoja(foto, lienzo.width, lienzo.height, W, HP);
     sucio = true;
   }
@@ -167,13 +190,6 @@ export function iniciarPapel(raiz: HTMLElement, { quieto, alAbrir }: Opciones) {
     if (estado === 'abre') {
       h = hIni + (ahora - tIni) / 1000;
       if (h >= FIN) return terminar();
-    } else if (estado === 'regresa') {
-      const u = tr(ahora, tIni, tIni + 350);
-      h = le(hIni, QUIETO, eo(u));
-      if (u >= 1) {
-        estado = 'quieto';
-        medir(true);
-      }
     } else if (estado === 'jala') {
       const meta = cl(((dedo * 2) / esc) / alto());
       let a = QUIETO;
@@ -197,10 +213,11 @@ export function iniciarPapel(raiz: HTMLElement, { quieto, alAbrir }: Opciones) {
   function abrir() {
     if (estado === 'abre' || estado === 'fin') return;
     clearTimeout(reloj);
-    if (quieto || !x) {
-      estado = 'fin';
-      raiz.classList.add('se-va');
-      setTimeout(terminar, 380);
+    if (quieto || !x) return irse();
+    if (!listoYa) {
+      // La foto todavía no está lista: se abre en cuanto lo esté. Si tarda, el papel se va sin romperse.
+      if (!pedido) setTimeout(() => listoYa || irse(), 1500);
+      pedido = true;
       return;
     }
     if (fina) medir(false);
@@ -209,9 +226,19 @@ export function iniciarPapel(raiz: HTMLElement, { quieto, alAbrir }: Opciones) {
     estado = 'abre';
   }
 
+  /** Se va sin romperse: con «menos movimiento», o si la foto no llega. */
+  function irse() {
+    if (estado === 'fin') return;
+    estado = 'fin';
+    clearTimeout(reloj);
+    raiz.classList.add('se-va');
+    setTimeout(terminar, 380);
+  }
+
   function terminar() {
     estado = 'fin';
     clearTimeout(reloj);
+    if (!raiz.isConnected) return;
     const conTeclado = raiz.contains(document.activeElement);
     demas.forEach((e) => (e.inert = false));
     html.classList.remove('con-papel');
@@ -225,7 +252,11 @@ export function iniciarPapel(raiz: HTMLElement, { quieto, alAbrir }: Opciones) {
     alAbrir();
   }
 
-  const alCambiar = () => medir(estado === 'quieto');
+  const alCambiar = () => {
+    // Mientras se abre no se vuelve a medir: son dos segundos y el lienzo se estira solo.
+    if (estado === 'abre' || estado === 'fin') return;
+    if (`${raiz.clientWidth}x${raiz.clientHeight}` !== medida) medir(estado === 'quieto');
+  };
   const tecla = (e: KeyboardEvent) => {
     if (['Enter', ' ', 'Escape', 'ArrowDown', 'PageDown', 'End'].includes(e.key)) {
       e.preventDefault();
@@ -235,31 +266,26 @@ export function iniciarPapel(raiz: HTMLElement, { quieto, alAbrir }: Opciones) {
 
   raiz.addEventListener('pointerdown', (e) => {
     if (estado === 'abre' || estado === 'fin' || e.button > 0) return;
-    if (quieto || !x) return;
+    if (quieto || !x || !listoYa) return abrir();
     raiz.setPointerCapture(e.pointerId);
     arrancar();
+    x0 = e.clientX;
     y0 = e.clientY;
-    movio = 0;
     dedo = 0;
     estado = 'jala';
   });
   raiz.addEventListener('pointermove', (e) => {
     if (estado !== 'jala') return;
-    dedo = Math.max(0, e.clientY - y0);
-    movio = Math.max(movio, Math.abs(e.clientY - y0));
-    if (dedo > innerHeight * 0.45) abrir();
+    const dy = e.clientY - y0;
+    dedo = Math.max(0, dy);
+    // Hacia abajo, el papel sigue al dedo. Hacia arriba (como para bajar la página) o de lado, se abre de una vez.
+    if (dedo > innerHeight * 0.45 || dy < -24 || Math.abs(e.clientX - x0) > 32) abrir();
   });
-  const suelta = () => {
-    if (estado !== 'jala') return;
-    if (movio < 8 || dedo > innerHeight * 0.15) return abrir();
-    hIni = h;
-    tIni = performance.now();
-    estado = 'regresa';
-    esperar();
-  };
+  // Al soltarlo se abre siempre: un jalón corto ya no lo regresa.
+  const suelta = () => estado === 'jala' && abrir();
   raiz.addEventListener('pointerup', suelta);
   raiz.addEventListener('pointercancel', suelta);
-  raiz.addEventListener('click', () => movio < 8 && abrir());
+  raiz.addEventListener('click', () => abrir());
   raiz.addEventListener(
     'wheel',
     (e) => {
@@ -272,20 +298,29 @@ export function iniciarPapel(raiz: HTMLElement, { quieto, alAbrir }: Opciones) {
   addEventListener('keydown', tecla);
   addEventListener('resize', alCambiar);
 
-  // Si nadie lo toca, se abre solo.
-  let reloj = 0;
-  const esperar = () => {
+  // Si nadie lo toca, se abre solo. Se cuenta desde que salió el papel, aunque este programa haya tardado en llegar.
+  const esperar = (ms: number) => {
     clearTimeout(reloj);
-    reloj = window.setTimeout(() => (document.hidden ? document.addEventListener('visibilitychange', esperar, { once: true }) : abrir()), 6000);
+    reloj = window.setTimeout(() => (document.hidden ? document.addEventListener('visibilitychange', () => esperar(ESPERA), { once: true }) : abrir()), ms);
   };
-  esperar();
+  esperar(Math.max(1000, ESPERA - (Date.now() - (temprano?.desde ?? Date.now()))));
 
-  if (quieto || !x) return;
   const listo = () => {
-    if (estado === 'fin') return;
-    medir(estado === 'quieto');
+    if (estado === 'fin' || listoYa) return;
+    listoYa = true;
+    medir(estado === 'quieto' && !pedido);
     raiz.classList.add('ya');
     requestAnimationFrame(cuadro);
+    if (pedido) abrir();
   };
-  foto.decode().then(listo, () => (foto.complete && foto.naturalWidth ? listo() : terminar()));
+  if (!quieto && x) {
+    // Si la foto no se pudo preparar a la primera (por ejemplo, porque todavía bajaba), se espera a que termine.
+    foto.decode().then(listo, () => {
+      if (foto.complete && foto.naturalWidth) return listo();
+      foto.addEventListener('load', listo, { once: true });
+      foto.addEventListener('error', irse, { once: true });
+    });
+  }
+  // Alguien tocó, deslizó o apretó una tecla antes de que llegara este programa: se abre ya.
+  if (temprano?.quiere) abrir();
 }
