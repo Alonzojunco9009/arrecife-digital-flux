@@ -1,0 +1,7 @@
+---
+import { MODO } from '../../../ajustes';
+import { OFERTA } from '../oferta';
+---
+{MODO === 'navidad' && (
+  <div class="cinta" data-oferta data-nosnippet><span>Hasta el {OFERTA.hasta}</span></div>
+)}

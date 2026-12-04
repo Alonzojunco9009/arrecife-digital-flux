@@ -1,0 +1,7 @@
+---
+import Foto from '../../../piezas/Foto.astro';
+import { colores } from '../colores';
+---
+{colores.map((c, i) => (
+  <Foto class={`foto-color${i ? '' : ' on'}`} data-foto-color={c.clave} src={c.foto} anchos={[160, 320]} sizes="(min-width: 900px) 120px, 80px" urgente={i === 0} />
+))}

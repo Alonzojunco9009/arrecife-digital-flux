@@ -1,0 +1,19 @@
+---
+// Una sola ventana para todas las tarjetas: se llena con la foto y los textos de la que se tocó.
+import { T } from '../textos';
+import { enlace, mensajes } from '../datos/whatsapp';
+import Icono from './Icono.astro';
+---
+<dialog class="hojab" id="ventana" aria-labelledby="ventana-titulo">
+  <div class="asa" aria-hidden="true"></div>
+  <button type="button" class="cerrar" data-cierra aria-label="Cerrar"><Icono n="x" /></button>
+  <div class="ft" data-v-foto></div>
+  <div class="tx">
+    <h2 id="ventana-titulo" data-v-titulo></h2>
+    <p data-v-frase></p>
+    <span class="et" data-v-etiqueta></span>
+    <a class="btn an" data-v-landing href="/landing-page/" hidden>{T.ventana.verLanding}</a>
+    <a class="btn an" data-v-wa data-wa="sitio-web" href={enlace(mensajes['sitio-web'])} target="_blank" rel="noopener"><Icono n="wa" />{T.ventana.preguntar}</a>
+    <p class="nota">{T.ventana.nota}</p>
+  </div>
+</dialog>

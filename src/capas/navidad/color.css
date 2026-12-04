@@ -1,0 +1,59 @@
+/* Guinda, verde, café y betún. Mismos nombres que la paleta definitiva. */
+:root {
+  --principal: #5e0005;
+  --profundo: #2f3824;
+  --acento: #734e30;
+  --suave: #d2c1b7;
+  --fondo: #fbf6f1;
+  --tinta: #2b0d0e;
+  --gris: #6b554b;
+  --linea: #e7dacf;
+  --claro: #f6ede6;
+
+  --banda: #f1e6dc;
+  --caja: #efe4da;
+  --tarjeta: #fff;
+
+  --boton-texto: #fbf1e9;
+  --boton-claro: #f7ebe1;
+  --boton-raya: #e9dacd;
+  --boton-raya-texto: #f6ede6;
+  --boton-raya-2: #c9b3a5;
+
+  --campo: #fbf3ec;
+  --campo-texto: #7d655a;
+  --insignia: #efe1d5;
+
+  --hero: #5a0309;
+  --hero-texto: #f9f0e9;
+  --hero-sombra: 40 0 2;
+
+  --aro: #e2d3c7;
+  --aro-2: #d8c5b7;
+  --pastilla: #d6c3b5;
+
+  --etiqueta: #f8eee5;
+  --etiqueta-2: #2f3824;
+  --etiqueta-2-texto: #f3e9e0;
+  --incluido: #2f3824;
+
+  --en-profundo: #f3e9e0;
+  --en-profundo-2: rgb(243 233 224 / 0.24);
+
+  --paso-fondo: #e9dcd1;
+  --paso-texto: #6d564a;
+  --paso-linea: #d9c8bb;
+  --total-linea: #cdb9ab;
+  --palomita: #5b7040;
+  --app-fondo: #2f3824;
+
+  --pie-texto: #f1e2d7;
+  --pie-linea: rgb(241 226 215 / 0.22);
+
+  --sombra: 60 20 10;
+  --velo: rgb(43 13 14 / 0.55);
+  --flotante: #2f3824;
+
+  --bola-texto: #fbf1e9;
+  --bola-4-texto: #5e0005;
+}

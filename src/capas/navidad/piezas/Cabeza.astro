@@ -1,0 +1,18 @@
+---
+// Seguro del navegador: si la publicación automática se retrasa, la página se cuida sola.
+//   17-dic 00:00 → se esconde la oferta · 26-dic 00:00 → se esconden los adornos y el papel.
+// También decide si sale el papel: una vez por visita, sólo en el inicio y nunca a quien llega de un buscador.
+import { MODO } from '../../../ajustes';
+import cfg from '../../../../sitio.config.json';
+
+interface Props { papel?: boolean }
+const { papel = false } = Astro.props;
+const oferta = MODO === 'navidad' ? Date.parse(cfg.finOferta) : 0;
+const fin = Date.parse(cfg.regreso);
+const codigo = `(function(d,t){var c=d.classList;${oferta ? `if(t>=${oferta})c.add('sin-oferta');` : "c.add('sin-oferta');"}if(t>=${fin}){c.add('sin-navidad');return}${
+  papel
+    ? `try{var q=/[?&]papel\\b/.test(location.search);if(q||(!sessionStorage.papel&&!/\\/\\/([^/]*\\.)?(google|bing|duckduckgo)\\./.test(document.referrer))){c.add('con-papel');setTimeout(function(){d.dataset.papel||c.remove('con-papel')},8000)}}catch(e){}`
+    : ''
+}})(document.documentElement,Date.now())`;
+---
+<script is:inline set:html={codigo}></script>

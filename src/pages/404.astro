@@ -1,0 +1,15 @@
+---
+import Base from '../piezas/Base.astro';
+import Icono from '../piezas/Icono.astro';
+import { enlace, mensajes } from '../datos/whatsapp';
+import { T } from '../textos';
+---
+<Base pagina="error">
+  <section class="noexiste">
+    <h1>{T.error.titulo}</h1>
+    <div class="acc">
+      <a class="btn an" href="/">{T.error.boton}</a>
+      <a class="btn an lo" data-wa="error" href={enlace(mensajes.general)} target="_blank" rel="noopener"><Icono n="wa" />{T.error.escribenos}</a>
+    </div>
+  </section>
+</Base>

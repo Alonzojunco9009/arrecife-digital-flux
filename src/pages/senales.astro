@@ -1,0 +1,25 @@
+---
+import Senal from '@capa/piezas/Senal.astro';
+import { fotos } from '@capa/fotos';
+import Base from '../piezas/Base.astro';
+import Camino from '../piezas/Camino.astro';
+import Foto from '../piezas/Foto.astro';
+import { senales } from '../datos/senales';
+import { T } from '../textos';
+---
+<Base pagina="senales">
+  <Camino aqui={T.senales.camino} />
+  <div class="sen-d">
+    <section class="sen">
+      <div class="f"><Foto src={fotos.frase} anchos={[585, 780, 1170]} sizes="(min-width: 900px) 520px, 100vw" urgente prioridad="high" /></div>
+      <div class="t"><h1>{T.senales.titulo}</h1><p>{T.senales.baja}</p></div>
+    </section>
+    <ol class="lista5">
+      {senales.map((s, i) => <li><span class="g"><Senal i={i} /></span><div><b>{s.t}</b><span class="d">{s.d}</span></div></li>)}
+    </ol>
+  </div>
+  <section class="fin">
+    <h2>{T.senales.cierre}</h2>
+    <a class="btn cl" href="/#tienda" data-tab="tienda">{T.senales.boton}</a>
+  </section>
+</Base>

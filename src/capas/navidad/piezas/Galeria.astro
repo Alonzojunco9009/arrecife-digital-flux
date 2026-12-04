@@ -1,0 +1,10 @@
+---
+// Una foto por envoltura. Sin JavaScript también cambian: las mueven los botones de color.
+import Foto from '../../../piezas/Foto.astro';
+import { colores } from '../colores';
+---
+{colores.map((c, i) => (
+  <Foto class={`capa-color c-${c.clave}`} src={c.foto} anchos={[480, 780, 1170]} sizes="(min-width: 900px) 520px, 100vw"
+    alt={`Celular con una landing page y un moño color ${c.nombre.toLowerCase()}`} urgente={i === 0} prioridad={i === 0 ? 'high' : 'low'} />
+))}
+<div class="pts" aria-hidden="true">{colores.map((c, i) => <i class:list={[{ on: i === 0 }]} data-punto={c.clave}></i>)}</div>

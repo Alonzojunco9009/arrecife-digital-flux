@@ -1,0 +1,10 @@
+---
+import { T } from '../textos';
+---
+<div class="fil">
+  <div class="tabs" data-tabs role="tablist" aria-label={T.tienda.titulo}>
+    <a class="tab toca on" id="tab-tienda" role="tab" aria-selected="true" aria-controls="panel-tienda" href="#panel-tienda" data-panel="tienda">{T.tienda.pestanas[0]}</a>
+    <a class="tab toca" id="tab-servicios" role="tab" aria-selected="false" aria-controls="panel-servicios" href="#panel-servicios" data-panel="servicios">{T.tienda.pestanas[1]}</a>
+  </div>
+  <em data-cuenta data-cuentas={T.tienda.cuentas.join('|')}>{T.tienda.cuentas[0]}</em>
+</div>

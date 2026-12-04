@@ -1,0 +1,9 @@
+---
+// «Inicio / Esta página». La flecha regresa.
+import Icono from './Icono.astro';
+interface Props { aqui: string; texto?: string; href?: string; tab?: string }
+const { aqui, texto = 'Inicio', href = '/', tab } = Astro.props;
+---
+<nav class="miga" aria-label="Estás en">
+  <a class="volver toca" href={href} data-tab={tab}><Icono n="atras" />{texto}</a><i aria-hidden="true">/</i><b aria-current="page">{aqui}</b>
+</nav>

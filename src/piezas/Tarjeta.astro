@@ -1,0 +1,26 @@
+---
+import { describe, fotos } from '@capa/fotos';
+import type { Producto } from '../datos/productos';
+import { enlace, mensajes } from '../datos/whatsapp';
+import { T } from '../textos';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+
+interface Props { p: Producto }
+const { p } = Astro.props;
+const incluido = p.tipo === 'incluido';
+const origen = incluido ? 'incluidos' : p.clave;
+const wa = enlace(mensajes[origen] ?? mensajes.general);
+// Sin JavaScript: lo que se cotiza abre WhatsApp; lo incluido lleva a la landing.
+const href = p.pagina ?? (incluido ? '/landing-page/' : wa);
+---
+<article class="card" id={p.clave} data-producto={p.clave} data-origen={origen} data-tipo={p.tipo} data-mensaje={wa}>
+  <div class="f">
+    <Foto src={fotos[p.foto]} anchos={[360, 540, 780]} sizes="(min-width: 1200px) 358px, (min-width: 560px) 31vw, 45vw" alt={describe[p.foto]} />
+    <span class:list={['tag', { v: incluido }]}>{incluido ? T.tienda.incluido : T.tienda.medida}</span>
+  </div>
+  <button type="button" class="corazon toca" data-corazon={p.clave} aria-pressed="false" aria-label={`Me gusta ${p.nombre}`}><Icono n="corazon" /></button>
+  <h3>{p.nombre}</h3>
+  <p>{p.frase}</p>
+  <a class="ver" href={href} data-ventana={p.pagina ? undefined : p.clave} aria-label={`${T.tienda.ver}: ${p.nombre}`} {...(!p.pagina && !incluido ? { target: '_blank', rel: 'noopener', 'data-wa': origen } : {})}>{T.tienda.ver}</a>
+</article>

@@ -1,0 +1,67 @@
+---
+import Base from '../../piezas/Base.astro';
+import Camino from '../../piezas/Camino.astro';
+import Hueco from '../../piezas/Hueco.astro';
+import { empresa, MISMO_NOMBRE } from '../../datos/empresa';
+---
+<Base pagina="integral">
+  <Camino aqui="Integral" texto="Aviso de privacidad" href="/aviso-de-privacidad/" />
+  <article class="av">
+    <h1>Aviso de privacidad integral</h1>
+    <p class="fe">Última actualización: 4 de diciembre de 2026</p>
+
+    <h2>I. Identidad y domicilio del responsable</h2>
+    <p><Hueco valor={empresa.legal.nombre} falta="NOMBRE LEGAL" />{!MISMO_NOMBRE && <Fragment>, comercialmente como “<b>ARRECIFE MARKETING GROUP</b>”</Fragment>} (en lo sucesivo, “El Responsable”), con domicilio en <Hueco valor={empresa.legal.domicilio} falta="DOMICILIO" />, es el responsable del uso, tratamiento y protección de sus datos personales, de conformidad con lo dispuesto por la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y su Reglamento.</p>
+
+    <h2>II. Datos personales que serán sometidos a tratamiento</h2>
+    <p>Para llevar a cabo las finalidades descritas en el presente aviso de privacidad, utilizaremos las siguientes categorías de datos personales:</p>
+    <ul>
+      <li>Datos de identificación: nombre completo y, en su caso, firma autógrafa o electrónica.</li>
+      <li>Datos de contacto: correo electrónico, número telefónico y, en su caso, domicilio.</li>
+      <li>Datos de su negocio: nombre comercial, giro, puesto, y los textos, fotografías y accesos que usted nos comparta para prestar el servicio.</li>
+      <li>Datos de facturación y financieros: RFC, domicilio fiscal, razón social, régimen fiscal y datos bancarios necesarios para procesar pagos o transferencias (en su caso).</li>
+      <li>Datos de navegación: páginas visitadas, tipo de dispositivo y ubicación aproximada, obtenidos con Google Analytics.</li>
+    </ul>
+    <p>Le informamos que ARRECIFE MARKETING GROUP no recaba datos personales sensibles (como origen racial, estado de salud, creencias religiosas o afiliación sindical) para la prestación de sus servicios.</p>
+
+    <h2>III. Finalidades del tratamiento de los datos personales</h2>
+    <p>Finalidades primarias, estrictamente necesarias para el servicio que solicita:</p>
+    <ul>
+      <li>Atención y cotización: contestar sus mensajes, elaborar propuestas y dar seguimiento.</li>
+      <li>Servicios de marketing y desarrollo web: consultoría, diagnóstico, dirección de marca, diseño, programación, producción audiovisual y publicidad, según lo que contrate.</li>
+      <li>Cobro, facturación y cumplimiento de obligaciones fiscales.</li>
+    </ul>
+    <p><b>Finalidades secundarias</b>, que no son necesarias para el servicio solicitado:</p>
+    <ul>
+      <li>Envío de información promocional y novedades.</li>
+      <li>Medir las visitas de la página para mejorarla.</li>
+    </ul>
+    <p>En caso de que no desee que sus datos personales sean tratados para estas finalidades secundarias, puede manifestar su negativa enviando un correo electrónico a <a href={`mailto:${empresa.correo}?subject=Negativa%20a%20finalidades%20secundarias`}>{empresa.correo}</a> con el asunto “Negativa a finalidades secundarias”. La negativa no será un motivo para que le neguemos los servicios que solicita o contrata con nosotros.</p>
+
+    <h2>IV. Transferencia de datos personales</h2>
+    <p>Le informamos que sus datos personales no serán transferidos, compartidos ni vendidos a terceros nacionales o extranjeros sin su consentimiento expreso, salvo aquellas excepciones previstas en el artículo 36 de la LFPDPPP (por ejemplo, requerimientos de autoridades fiscales o judiciales competentes). Para comunicarnos con usted y medir visitas utilizamos servicios de WhatsApp (Meta) y Google, que operan con sus propios avisos de privacidad.</p>
+
+    <h2>V. Medios y procedimiento para ejercer los derechos ARCO</h2>
+    <p>Usted tiene derecho a conocer qué datos personales tenemos de usted, para qué los utilizamos y las condiciones del uso que les damos (Acceso). Asimismo, es su derecho solicitar la corrección de su información personal (Rectificación); que la eliminemos de nuestros registros (Cancelación); así como oponerse a su uso para fines específicos (Oposición).</p>
+    <p>Para ejercerlos deberá presentar su solicitud por cualquiera de estos medios:</p>
+    <ul>
+      <li>Domicilio: <Hueco valor={empresa.legal.domicilio} falta="DOMICILIO" /></li>
+      <li>Correo electrónico: <a href={`mailto:${empresa.correo}`}>{empresa.correo}</a></li>
+      <li>Teléfono: {empresa.telefono}</li>
+    </ul>
+    <p><b>Requisitos de la solicitud</b></p>
+    <ol>
+      <li>Nombre completo del titular y correo electrónico o domicilio para comunicarle la respuesta.</li>
+      <li>Copia de una identificación oficial vigente que acredite su identidad o, en su caso, la representación legal del titular.</li>
+      <li>Descripción clara y precisa de los datos personales respecto de los que se busca ejercer alguno de los Derechos ARCO.</li>
+      <li>Cualquier otro elemento o documento que facilite la localización de los datos personales.</li>
+    </ol>
+    <p><b>Plazos de respuesta.</b> El Responsable comunicará la determinación adoptada en un plazo máximo de 20 días hábiles contados desde la fecha en que se recibió la solicitud. Si resulta procedente, se hará efectiva dentro de los 15 días hábiles siguientes a la fecha en que se comunique la respuesta.</p>
+
+    <h2>VI. Mecanismos para revocar el consentimiento</h2>
+    <p>Usted puede revocar el consentimiento que, en su caso, nos haya otorgado para el tratamiento de sus datos personales, siguiendo el mismo procedimiento del apartado V. No en todos los casos podremos concluir el uso de forma inmediata, ya que es posible que por alguna obligación legal requiramos seguir tratando sus datos personales.</p>
+
+    <h2>VII. Cambios al aviso de privacidad</h2>
+    <p>El presente aviso de privacidad puede sufrir modificaciones derivadas de nuevos requerimientos legales, de nuestras propias necesidades por los servicios que ofrecemos o de nuestras prácticas de privacidad. Los cambios se publicarán en https://arrecifemkt.com.mx.</p>
+  </article>
+</Base>

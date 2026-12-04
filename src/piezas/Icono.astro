@@ -1,0 +1,28 @@
+---
+// Dibujos de línea, de 24 × 24. Son adorno: el nombre lo lleva el botón.
+const dibujos: Record<string, string> = {
+  menu: '<path d="M3.5 7h17M3.5 12.2h17M3.5 17.4h11"/>',
+  lupa: '<circle cx="10.6" cy="10.6" r="6.4"/><path d="m15.4 15.4 5 5"/>',
+  bolsa: '<path d="M5 8.2h14l1 12.3H4z"/><path d="M8.6 8V6.6a3.4 3.4 0 0 1 6.8 0V8"/>',
+  corazon: '<path d="M12 20S4 14.8 4 9.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.2C20 14.8 12 20 12 20z"/>',
+  calendario: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+  llave: '<circle cx="8" cy="15.5" r="4"/><path d="m11 12.6 8.4-8.4M16 7.6l2.8 2.8"/>',
+  caja: '<path d="M4.5 11.5h15V20h-15zM3.5 8h17v3.5h-17zM12 8v12"/><path d="M12 8C9 8 6.8 6.6 7.4 4.9 8 3.3 11 4 12 8zM12 8c3 0 5.2-1.4 4.6-3.1C16 3.3 13 4 12 8z"/>',
+  platica: '<path d="M4 5h11v8H8.5L4 16.5z"/><path d="M18 9h2.5v10l-3-2.5H10V16"/>',
+  abajo: '<path d="m6 9.5 6 6 6-6"/>',
+  mas: '<path d="M12 5.5v13M5.5 12h13"/>',
+  menos: '<path d="M5.5 12h13"/>',
+  atras: '<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>',
+  adelante: '<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
+  wa: '<path d="M4.2 19.8 5.4 16a8 8 0 1 1 2.8 2.7z"/><path d="M9 9.2c.2 2.8 2.6 5.3 5.4 5.7"/>',
+  cel: '<rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 18.2h2"/>',
+  mono: '<path d="M12 11.5C9 6.5 3.6 6.2 3.6 9.6c0 3.2 5 4 8.4 1.9zM12 11.5c3-5 8.4-5.3 8.4-1.9 0 3.2-5 4-8.4 1.9z"/><path d="m11 13-3.4 6.5M13 13l3.4 6.5"/>',
+  copiar: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5v-1h-11v11h1"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  flecha: '<path d="M12 4v15M6 13.5l6 6 6-6"/>',
+};
+interface Props { n: string; class?: string }
+const { n, class: clase = '' } = Astro.props;
+if (!dibujos[n]) throw new Error(`Icono: no existe «${n}»`);
+---
+<svg class:list={['i', clase]} viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={dibujos[n]} />

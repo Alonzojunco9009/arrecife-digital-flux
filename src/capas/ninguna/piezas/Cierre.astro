@@ -1,0 +1,20 @@
+---
+// Última pantalla: queda detrás por si WhatsApp no se abrió.
+import Foto from '../../../piezas/Foto.astro';
+import Icono from '../../../piezas/Icono.astro';
+import logo from '../../../fotos/logo-claro.svg';
+import { T } from '../../../textos';
+import { dePedido, enlace } from '../../../datos/whatsapp';
+import { fotos } from '../fotos';
+---
+<dialog class="listo" id="cierre" aria-labelledby="cierre-titulo">
+  <div class="fondo"><Foto src={fotos.papel} anchos={[585, 780]} sizes="100vw" /></div>
+  <button type="button" class="cerrar" data-cierra aria-label="Cerrar"><Icono n="x" /></button>
+  <div class="centro">
+    <img src={logo.src} width="438" height="107" alt="" loading="lazy" />
+    <h2 id="cierre-titulo">{T.listo.titulo}</h2>
+    <p>{T.listo.texto}</p>
+    <a class="btn cl" data-wa="pedido" data-pedido href={enlace(dePedido())} target="_blank" rel="noopener"><Icono n="wa" />{T.listo.boton}</a>
+    <button type="button" class="copia" data-copiar><Icono n="copiar" /><span>{T.pedido.copiar}</span></button>
+  </div>
+</dialog>

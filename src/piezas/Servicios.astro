@@ -1,0 +1,33 @@
+---
+// Los nueve servicios. Cada uno abre WhatsApp con su nombre ya escrito.
+import { fotos } from '@capa/fotos';
+import { grupos } from '../datos/servicios';
+import { deServicio, enlace, mensajes } from '../datos/whatsapp';
+import { T } from '../textos';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+
+interface Props { anclas?: boolean }
+const { anclas = false } = Astro.props;
+---
+{grupos.map((g) => (
+  <div class="gr">
+    {anclas ? <h2 class="gr-t">{g.titulo}</h2> : <h3 class="gr-t">{g.titulo}</h3>}
+    <p>{g.baja}</p>
+    <ul class="g9">
+      {g.servicios.map((s, i) => (
+        <li class:list={[{ an: g.servicios.length % 2 === 1 && i === 0 }]} id={anclas ? s.clave : undefined}>
+          <a class:list={['s9', { an: g.servicios.length % 2 === 1 && i === 0 }]} data-wa={`servicio-${s.clave}`} href={enlace(deServicio(s.nombre))} target="_blank" rel="noopener">
+            <span class="f"><Foto src={fotos[s.foto]} anchos={[360, 540, 760]} sizes={`(min-width: 1200px) 358px, (min-width: 560px) 31vw, ${g.servicios.length % 2 === 1 && i === 0 ? 92 : 45}vw`} /></span>
+            <b>{s.nombre}</b>
+            <span class="pr"><Icono n="wa" />{T.tienda.preguntar}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+))}
+<div class="ot">
+  <span>{T.tienda.nose}</span>
+  <a class="btn" data-wa="no-se-cual" href={enlace(mensajes.nose)} target="_blank" rel="noopener"><Icono n="wa" />{T.tienda.escribenos}</a>
+</div>

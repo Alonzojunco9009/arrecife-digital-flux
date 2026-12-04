@@ -1,0 +1,23 @@
+# Todos los días a las 9:00 (Ciudad de México) revisa el sitio publicado.
+# Si algo está mal, GitHub avisa por correo a quien subió este archivo.
+name: Vigilar arrecifemkt.com.mx
+
+on:
+  schedule:
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: El sitio en vivo está bien
+        run: node scripts/revisar-vivo.mjs

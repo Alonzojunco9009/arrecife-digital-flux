@@ -1,0 +1,35 @@
+---
+// El papel se cierra y queda la última tarjeta con el botón de WhatsApp.
+import Foto from '../../../piezas/Foto.astro';
+import Icono from '../../../piezas/Icono.astro';
+import { empresa } from '../../../datos/empresa';
+import { dePedido, enlace } from '../../../datos/whatsapp';
+import { T } from '../../../textos';
+import envuelto from '../fotos/envuelto.jpg';
+import logo from '../fotos/logo-guinda.svg';
+import mono from '../fotos/r_mono_verde.png';
+import papel from '../fotos/papel.jpg';
+---
+<dialog class="cierre" id="cierre" aria-label={T.pie.frase}>
+  <canvas class="cierre-lienzo" aria-hidden="true"></canvas>
+  <div class="cierre-foto" aria-hidden="true">
+    <Foto class="cf-papel" src={papel} anchos={[780, 1170]} sizes="100vw" calidad={45} />
+    <i class="cf-liston v"></i><i class="cf-liston h"></i>
+    <Foto class="cf-mono" src={mono} anchos={[420]} sizes="420px" />
+    <Foto class="cf-envuelto" src={envuelto} anchos={[585, 780, 1170]} sizes="(min-width: 560px) 1px, 100vw" />
+  </div>
+  <button type="button" class="cerrar cierre-x aire" data-cierra aria-label="Volver a mi pedido"><Icono n="x" /></button>
+  <div class="etq">
+    <i class="o"></i>
+    <div class="c">
+      <img src={logo.src} width="438" height="107" alt={empresa.nombre} loading="lazy" />
+      <p class="fr">El mejor regalo<br />para tu negocio<br />es verlo crecer.</p>
+      <p class="di">arrecifemkt.com.mx</p>
+    </div>
+  </div>
+  <div class="bt2 aire">
+    <a class="btn cl" autofocus data-wa="pedido" data-pedido href={enlace(dePedido())} target="_blank" rel="noopener"><Icono n="wa" />Escríbenos</a>
+    <button type="button" class="copia" data-copiar><Icono n="copiar" /><span>{T.pedido.copiar}</span></button>
+    <p class="tel-a-la-vista">{T.pedido.oEscribe} {empresa.telefono}</p>
+  </div>
+</dialog>

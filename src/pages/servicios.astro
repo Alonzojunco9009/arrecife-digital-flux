@@ -1,0 +1,29 @@
+---
+import Base from '../piezas/Base.astro';
+import Camino from '../piezas/Camino.astro';
+import Icono from '../piezas/Icono.astro';
+import Servicios from '../piezas/Servicios.astro';
+import { presentacion as p } from '../datos/presentacion';
+import { enlace, mensajes } from '../datos/whatsapp';
+import { T } from '../textos';
+---
+<Base pagina="servicios">
+  <Camino aqui={T.servicios.camino} />
+  <section class="serv-tope">
+    <div class="st-d">
+      <div><h1>{T.servicios.titulo}</h1><p class="lema">{p.impacto}</p></div>
+      <div><p class="texto">{p.arrecife}</p><p class="texto">{p.socio}</p></div>
+    </div>
+  </section>
+  <section class="sec servs" id="nueve"><Servicios anclas /></section>
+  <section class="met">
+    <div class="met-d">
+      <h2>{T.servicios.metodologia}</h2>
+      <ol>{p.metodologia.map((m, i) => <li><span class={`bola b${(i % 4) + 1}`} aria-hidden="true">{i + 1}</span><div><b>{m.nombre}</b><p>{m.texto}</p></div></li>)}</ol>
+    </div>
+  </section>
+  <section class="cita">
+    <blockquote>{p.decisiones}</blockquote>
+    <div><p>{p.cierre}</p><a class="btn" data-wa="quienes-somos" href={enlace(mensajes.general)} target="_blank" rel="noopener"><Icono n="wa" />{T.menu.escribenos}</a></div>
+  </section>
+</Base>

@@ -1,0 +1,6 @@
+---
+// Un dato que todavía falta. La publicación se detiene mientras haya uno (scripts/verificar.mjs).
+interface Props { valor: string; falta: string }
+const { valor, falta } = Astro.props;
+---
+{valor ? <b>{valor}</b> : <span class="hueco">[[{falta}]]</span>}

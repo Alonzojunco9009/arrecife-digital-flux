@@ -1,0 +1,56 @@
+---
+import Colores from '@capa/piezas/Colores.astro';
+import Galeria from '@capa/piezas/Galeria.astro';
+import { fotos } from '@capa/fotos';
+import Base from '../piezas/Base.astro';
+import Camino from '../piezas/Camino.astro';
+import Foto from '../piezas/Foto.astro';
+import Icono from '../piezas/Icono.astro';
+import { landing } from '../datos/landing';
+import { incluidos } from '../datos/productos';
+import { enlace, mensajes } from '../datos/whatsapp';
+import { T } from '../textos';
+const nombre = 'Landing page';
+---
+<Base pagina="landing">
+  <Camino aqui={nombre} texto={T.landing.camino} href="/#tienda" tab="tienda" />
+  <div class="ficha">
+    <div class="gal">
+      <Galeria />
+      <button type="button" class="corazon toca" data-corazon="landing-page" aria-pressed="false" aria-label={`Me gusta ${nombre}`}><Icono n="corazon" /></button>
+    </div>
+    <div class="datos-prod">
+      <section class="prod">
+        <Colores />
+        <h1>{nombre}</h1>
+        <p class="sub">{T.landing.baja}</p>
+        <p class="lin"><Icono n="calendario" />{T.landing.tiempo}</p>
+        <p class="lin"><Icono n="cel" />{T.landing.equipos}</p>
+        <div class="acc">
+          <a class="btn an" href="/pedido/" data-agregar><Icono n="bolsa" />{T.landing.agregar}</a>
+          <a class="btn an lo" data-wa="landing" href={enlace(mensajes.landing)} target="_blank" rel="noopener"><Icono n="wa" />{T.landing.preguntar}</a>
+        </div>
+      </section>
+      <section class="incl" aria-label={T.landing.incluye}>
+        {[
+          { t: T.landing.incluye, lista: landing.incluye },
+          { t: T.landing.necesitamos, texto: landing.necesitamos },
+          { t: T.landing.entrega, texto: landing.entrega },
+        ].map((b, i) => (
+          <details open={i === 0}>
+            <summary class="mas-menos">{b.t}<span><Icono n="mas" class="mas" /><Icono n="menos" class="menos" /></span></summary>
+            {b.lista ? <ul>{b.lista.map((x) => <li>{x}</li>)}</ul> : <p>{b.texto}</p>}
+          </details>
+        ))}
+      </section>
+    </div>
+  </div>
+  <section class="tres">
+    <div class="tres-d">
+      <h2>{T.landing.viene}</h2>
+      <ul class="g3">
+        {incluidos.map((p) => <li><div class="f"><Foto src={fotos[p.foto]} anchos={[240, 360, 720]} sizes="(min-width: 900px) 340px, 30vw" /></div>{p.nombre}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

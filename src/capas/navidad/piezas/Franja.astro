@@ -1,0 +1,8 @@
+---
+import { MODO } from '../../../ajustes';
+import { OFERTA } from '../oferta';
+const [dia, ano] = OFERTA.hasta.split(' de 2026').length > 1 ? [OFERTA.hasta.replace(' de 2026', ''), ' de 2026'] : [OFERTA.hasta, ''];
+---
+{MODO === 'navidad' && (
+  <p class="franja" data-oferta data-nosnippet><span>Regalos para tu negocio · hasta el {dia}<span class="ano">{ano}</span></span></p>
+)}

@@ -1,0 +1,14 @@
+---
+import { colores } from '../colores';
+---
+<fieldset class="env" id="envoltura">
+  <legend class="et">Elige la envoltura<span data-nombre-color aria-live="polite">{colores[0].nombre}</span></legend>
+  <div class="mues">
+    {colores.map((c, i) => (
+      <label class={`mu mu-${c.clave}`}>
+        <input type="radio" name="color" value={c.clave} data-nombre={c.nombre} checked={i === 0} />
+        <span class="oculto">{c.nombre}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>

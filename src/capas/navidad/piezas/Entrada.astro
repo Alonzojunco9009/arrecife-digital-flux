@@ -1,0 +1,19 @@
+---
+// El papel que tapa la entrada. Sólo sale si el navegador puede abrirlo: lo decide Cabeza.astro.
+// El contenido de la página ya está escrito debajo.
+import Foto from '../../../piezas/Foto.astro';
+import Icono from '../../../piezas/Icono.astro';
+import papel from '../fotos/papel.jpg';
+---
+<div class="papel" id="papel">
+  <Foto class="papel-foto" src={papel} anchos={[585, 780, 1170]} sizes="(min-width: 560px) 117vh, 100vw" urgente prioridad="high" calidad={45} />
+  <canvas class="papel-lienzo" aria-hidden="true"></canvas>
+  <button type="button" class="papel-abrir aire">Abrir</button>
+  <div class="etq0" data-etiqueta>
+    <i class="o"></i>
+    <div class="c">
+      <p class="tit">Este año,<br />tu negocio<br />se ganó su<br />regalo.</p>
+      <p class="ley">Jala para abrirlo<Icono n="flecha" /></p>
+    </div>
+  </div>
+</div>

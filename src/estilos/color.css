@@ -1,0 +1,65 @@
+/* La paleta definitiva: azul de Arrecife. Es el ÚNICO archivo de color de la página.
+   Una temporada puede cambiar estos valores desde su capa (src/capas/…/color.css). */
+:root {
+  --principal: #0b525b;
+  --profundo: #1b3a4b;
+  --acento: #3e1f47;
+  --suave: #cfe6e4;
+  --fondo: #f6fafa;
+  --tinta: #14242c;
+  --gris: #4c616b;
+  --linea: #d6e3e5;
+  --claro: #eaf4f4;
+
+  --banda: #e6f0f1;
+  --caja: #e6f0f1;
+  --tarjeta: #fff;
+
+  --boton-texto: #fff;
+  --boton-claro: #eaf4f4;
+  --boton-raya: #cfe0e4;
+  --boton-raya-texto: #edf6f6;
+  --boton-raya-2: #afc3c8;
+  --boton-brillo: 0.8;
+
+  --campo: #f4fafa;
+  --campo-texto: #4d646d;
+  --insignia: #eaf4f4;
+
+  --hero: #0a4750;
+  --hero-texto: #f4fafa;
+  --hero-sombra: 4 30 36;
+
+  --aro: #d3e1e3;
+  --aro-2: #bfd3d6;
+  --pastilla: #bfd3d6;
+
+  --etiqueta: #eaf4f4;
+  --etiqueta-2: #3e1f47;
+  --etiqueta-2-texto: #f3e9f4;
+  --incluido: #3e1f47;
+
+  --en-profundo: #eaf3f5;
+  --en-profundo-2: rgb(255 255 255 / 0.24);
+
+  --paso-fondo: #dce8ea;
+  --paso-texto: #4c616b;
+  --paso-linea: #c5d6d9;
+  --total-linea: #bfd0d4;
+  --palomita: #0b525b;
+  --app-fondo: #1b3a4b;
+
+  --pie-texto: #dcebee;
+  --pie-linea: rgb(220 235 238 / 0.22);
+
+  --sombra: 10 30 40;
+  --velo: rgb(20 36 44 / 0.55);
+  --flotante: #0b525b;
+
+  --bola-1: #0b525b;
+  --bola-2: #1b3a4b;
+  --bola-3: #3e1f47;
+  --bola-4: #cfe6e4;
+  --bola-texto: #fff;
+  --bola-4-texto: #0b525b;
+}

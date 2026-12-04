@@ -1,0 +1,6 @@
+---
+// Cada señal lleva su número.
+interface Props { i: number }
+const { i } = Astro.props;
+---
+<span class:list={['bola', `b${(i % 4) + 1}`]} aria-hidden="true">{i + 1}</span>

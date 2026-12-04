@@ -1,0 +1,9 @@
+---
+import Foto from '../../../piezas/Foto.astro';
+import estrella from '../fotos/r_estrella.png';
+import corazon from '../fotos/r_corazon.png';
+import pino from '../fotos/r_pino.png';
+interface Props { i: number }
+const galletas = [estrella, corazon, pino, estrella, corazon];
+---
+<Foto class="galleta" src={galletas[Astro.props.i]} anchos={[96, 144, 216]} sizes="(min-width: 900px) 92px, 72px" calidad={58} />

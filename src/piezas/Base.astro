@@ -1,0 +1,97 @@
+---
+// El esqueleto de todas las páginas: lo que lee Google, el encabezado, el pie y las ventanas.
+import montserrat from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
+import instrument from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import '../estilos/base.css';
+import '../estilos/color.css';
+import '../estilos/piezas.css';
+import '../estilos/anchos.css';
+import '@capa/color.css';
+import '@capa/adornos.css';
+import Cabeza from '@capa/piezas/Cabeza.astro';
+import Entrada from '@capa/piezas/Entrada.astro';
+import Franja from '@capa/piezas/Franja.astro';
+import { capa } from '@capa/capa';
+import { MODO, PRUEBA, SITIO } from '../ajustes';
+import { paginas, type ClavePagina, type Pagina } from '../datos/paginas';
+import { empresa } from '../datos/empresa';
+import { ficha } from '../datos/ficha';
+import { enlace, mensajes } from '../datos/whatsapp';
+import { compartir } from '../datos/compartir';
+import Buscar from './Buscar.astro';
+import Encabezado from './Encabezado.astro';
+import Icono from './Icono.astro';
+import Menu from './Menu.astro';
+import Pie from './Pie.astro';
+import Ventana from './Ventana.astro';
+import BolsaVacia from './BolsaVacia.astro';
+
+interface Props {
+  pagina: ClavePagina;
+  /** Sale el papel de la temporada (sólo en el inicio). */
+  papel?: boolean;
+  /** Botón flotante de WhatsApp. */
+  flota?: boolean;
+}
+const { pagina, papel = false, flota = true } = Astro.props;
+const p: Pagina = paginas[pagina];
+const url = SITIO + p.ruta;
+const robots = PRUEBA || !p.enGoogle ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+const imagen = SITIO + compartir.src;
+---
+<!doctype html>
+<html lang="es-MX" data-pagina={pagina}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{p.titulo}</title>
+    <meta name="description" content={p.descripcion} />
+    {pagina !== 'error' && <link rel="canonical" href={url} />}
+    <meta name="robots" content={robots} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content={capa.barra} />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="x-modo" content={MODO} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={empresa.nombre} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={p.titulo} />
+    <meta property="og:description" content={p.descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={compartir.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href={instrument} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={montserrat} crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');if(/[?&]ver=servicios\b/.test(location.search))document.documentElement.classList.add('ver-servicios');addEventListener('pagereveal',function(e){var n=window.navigation&&navigation.activation;if(e.viewTransition&&n&&n.navigationType==='traverse')e.viewTransition.types.add('atras')})</script>
+    <Cabeza papel={papel} />
+    {p.enGoogle && <script is:inline type="application/ld+json" set:html={JSON.stringify(ficha(pagina))} />}
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    {papel && <Entrada />}
+    <div class="pagina" id="arriba">
+      <Franja />
+      <Encabezado />
+      <main id="contenido" tabindex="-1">
+        <slot />
+      </main>
+      <Pie />
+    </div>
+    {flota && (
+      <a class="flota" data-flota data-wa="flotante" href={enlace(mensajes.general)} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><Icono n="wa" /></a>
+    )}
+    <Menu />
+    <Buscar />
+    <Ventana />
+    <BolsaVacia />
+    <slot name="ventanas" />
+    <script>
+      import '../guiones/sitio';
+    </script>
+  </body>
+</html>

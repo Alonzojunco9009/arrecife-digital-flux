@@ -1,0 +1,122 @@
+/* Medidas, letras y piezas que NUNCA cambian por temporada. Los colores van en color.css. */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --letra: 'Montserrat', 'Montserrat Respaldo', sans-serif;
+  --titulo: 'Instrument Serif', 'Instrument Respaldo', serif;
+  --ancho: 1120px;
+  --lado: 18px;
+  --alto-cab: 52px;
+}
+
+/* A 390 px todo mide lo del dibujo. Entre 360 y 480 crece en proporción, y siempre
+   respeta el tamaño de letra que la persona tenga puesto en su celular (el 100 %). */
+html {
+  font-size: calc(100% - 1.23PX);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--alto-cab) + 12px);
+  background: var(--fondo);
+}
+@media (min-width: 360px) {
+  html { font-size: min(calc(100% + 4.1026vw - 16PX), calc(100% + 3.6923PX)); }
+}
+@media (min-width: 35em) {
+  html { font-size: 100%; }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--letra);
+  color: var(--tinta);
+  background: var(--fondo);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+/* Los adornos salen de las orillas: aquí se recortan, sin romper el encabezado fijo. */
+.pagina { overflow-x: clip; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.pagina > * { flex: none; }
+.pagina > main { flex: 1 0 auto; min-width: 0; }
+@supports not (overflow-x: clip) { html { overflow-x: hidden; } }
+h1, h2, .serif { font-family: var(--titulo); font-weight: 400; letter-spacing: -0.012em; line-height: 1.02; }
+h1, h2, h3, .equilibra { text-wrap: balance; }
+img, svg, picture { display: block; }
+img { max-width: 100%; }
+picture > img { width: 100%; height: 100%; object-fit: cover; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: inherit; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+svg.i { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 3px solid var(--principal); outline-offset: 3px; border-radius: 6px; }
+.cab :focus-visible, .busca :focus-visible, .hero :focus-visible, .edit :focus-visible, .qs :focus-visible,
+.fin :focus-visible, .pie :focus-visible, .menu :focus-visible, .listo :focus-visible, .aire :focus-visible { outline-color: #fff; }
+[hidden] { display: none !important; }
+.oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.saltar { position: fixed; left: 12px; top: -80px; z-index: 90; background: var(--fondo); color: var(--tinta); padding: 12px 18px; border-radius: 12px; font-weight: 600; }
+.saltar:focus { top: 12px; }
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+/* Todo lo que se toca mide 44 px o más, aunque se vea más chico. */
+.toca { position: relative; z-index: 1; }
+.toca::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44PX); height: max(100%, 44PX); transform: translate(-50%, -50%); }
+
+.sec { padding: 38px var(--lado); }
+.sec h2 { font-size: 36px; }
+.baja { color: var(--gris); font-size: 14.5px; margin-top: 6px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: max(46px, 44PX); padding: 0 24px; border-radius: 26px;
+  font-weight: 600; font-size: 15px; text-align: center;
+  background: var(--principal); color: var(--boton-texto);
+  transition: filter 0.25s;
+}
+.btn:active { filter: brightness(var(--boton-brillo, 0.8)); transition-duration: 0s; }
+.btn svg { width: 19px; height: 19px; flex: none; }
+.btn.cl { background: var(--boton-claro); color: var(--principal); }
+.btn.li { background: transparent; border: 1.4px solid var(--boton-raya); color: var(--boton-raya-texto); }
+.btn.lo { background: transparent; border: 1.4px solid var(--boton-raya-2); color: var(--tinta); }
+.btn.an { width: 100%; min-height: 52px; font-size: 16px; }
+
+.bola {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; position: relative;
+  font-family: var(--titulo); font-size: 24px; color: var(--bola-texto); background: var(--bola-1);
+}
+.bola.b2 { background: var(--bola-2); }
+.bola.b3 { background: var(--bola-3); }
+.bola.b4 { background: var(--bola-4); color: var(--bola-4-texto); }
+
+/* Cambio de página: la nueva entra por la derecha. Si el navegador no puede, cambia normal. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: sale 0.42s cubic-bezier(0.65, 0, 0.35, 1) both; }
+::view-transition-new(root) { animation: entra 0.42s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes sale { to { transform: translateX(-28%); filter: brightness(0.72); } }
+@keyframes entra { from { transform: translateX(100%); } }
+html:active-view-transition-type(atras)::view-transition-old(root) { z-index: 2; animation: sale-atras 0.42s cubic-bezier(0.65, 0, 0.35, 1) both; }
+html:active-view-transition-type(atras)::view-transition-new(root) { z-index: 1; animation: entra-atras 0.42s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes sale-atras { to { transform: translateX(100%); } }
+@keyframes entra-atras { from { transform: translateX(-28%); filter: brightness(0.72); } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

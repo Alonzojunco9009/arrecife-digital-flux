@@ -1,0 +1,118 @@
+---
+import Cinta from '@capa/piezas/Cinta.astro';
+import Guirnalda from '@capa/piezas/Guirnalda.astro';
+import { fotos } from '@capa/fotos';
+import Base from '../piezas/Base.astro';
+import Foto from '../piezas/Foto.astro';
+import Icono from '../piezas/Icono.astro';
+import Pestanas from '../piezas/Pestanas.astro';
+import Servicios from '../piezas/Servicios.astro';
+import Tarjeta from '../piezas/Tarjeta.astro';
+import junexor from '../fotos/trabajos/junexor-app.png';
+import lexisEscuela from '../fotos/trabajos/lexis-escuela.png';
+import lexisGrupo from '../fotos/trabajos/lexis-language-group.png';
+import drJosePablo from '../fotos/trabajos/dr-jose-pablo.png';
+import { preguntas } from '../datos/preguntas';
+import { productos } from '../datos/productos';
+import { trabajos } from '../datos/trabajos';
+import { T } from '../textos';
+
+const capturas: Record<string, ImageMetadata> = {
+  'lexis-escuela': lexisEscuela,
+  'dr-jose-pablo': drJosePablo,
+  'lexis-language-group': lexisGrupo,
+  'junexor-app': junexor,
+};
+const empieza = [
+  { nombre: 'Sitio web', foto: 'sitio', href: '#sitio-web', ventana: 'sitio-web' },
+  { nombre: 'E-commerce', foto: 'completo', href: '#e-commerce', ventana: 'e-commerce' },
+  { nombre: 'Landing page', foto: 'pagina', href: '/landing-page/' },
+  { nombre: 'Marca', foto: 'marca', href: '/?ver=servicios#tienda', tab: 'servicios' },
+];
+---
+<Base pagina="inicio" papel>
+  <div class="busca"><a class="toca" href="#preguntas" data-abre="buscar"><Icono n="lupa" />{T.buscador}</a></div>
+  <section class="hero" data-portada>
+    <Foto class="hero-papel" src={fotos.papel} anchos={[780, 1170]} sizes="100vw" calidad={40} />
+    <div class="hero-foto"><Foto src={fotos.hero} anchos={[585, 780, 1170]} sizes="(min-width: 1440px) 700px, (min-width: 560px) 58vw, 100vw" urgente prioridad="high" calidad={50} /></div>
+    <Guirnalda />
+    <div class="tx">
+      <h1>{T.portada.titulo.map((r) => <><span class="ren">{r}</span>{' '}</>)}</h1>
+      <Cinta />
+      <p>{T.portada.texto.map((r) => <><span class="ren">{r}</span>{' '}</>)}</p>
+      <a class="btn cl" href="#tienda" data-tab="tienda">{T.portada.boton}</a>
+    </div>
+  </section>
+
+  <div class="empieza">
+    <section class="sec" aria-labelledby="empieza-t">
+      <h2 id="empieza-t">{T.categorias}</h2>
+      <ul class="cats">
+        {empieza.map((c) => (
+          <li><a href={c.href} data-ventana={c.ventana} data-tab={c.tab}><span class="red"><Foto src={fotos[c.foto]} anchos={[148, 222, 320]} sizes="(min-width: 900px) 104px, 74px" urgente prioridad="low" /></span><span>{c.nombre.split(' ').map((p, i) => <>{i > 0 && ' '}<span class="pal">{p}</span></>)}</span></a></li>
+        ))}
+      </ul>
+    </section>
+    <ul class="datos">
+      <li><Icono n="calendario" />{T.datos.tiempo.map((r) => <><span class="ren">{r}</span>{' '}</>)}</li>
+      <li><Icono n="llave" />{T.datos.accesos.join(' ')}</li>
+      <li><Icono n={T.datos.iconoIncluye} />{T.datos.incluye.map((r) => <><span class="ren">{r}</span>{' '}</>)}</li>
+    </ul>
+  </div>
+
+  <section class="edit">
+    <div class="f"><Foto src={fotos.frase} anchos={[585, 780, 1170]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+    <div class="t"><h2>{T.frase.titulo}</h2><a class="btn li" href="/senales/" data-evento="ver_senales">{T.frase.boton}</a></div>
+  </section>
+
+  <section class="sec tienda" id="tienda">
+    <div class="tienda-tope">
+      <div><h2>{T.tienda.titulo}</h2><p class="baja">{T.tienda.baja}</p></div>
+      <Pestanas />
+    </div>
+    <div class="panel on" id="panel-tienda" data-de="tienda" role="tabpanel" aria-labelledby="tab-tienda">
+      <div class="grid">{productos.map((p) => <Tarjeta p={p} />)}</div>
+    </div>
+    <div class="panel" id="panel-servicios" data-de="servicios" role="tabpanel" aria-labelledby="tab-servicios">
+      <Servicios />
+    </div>
+  </section>
+
+  <section class="obra" id="trabajos">
+    <div class="h"><h2>{T.trabajos.titulo}</h2><p class="baja">{T.trabajos.baja}</p></div>
+    <ul class="g4">
+      {trabajos.filter((t) => t.permiso !== false).map((t) => (
+        <li data-permiso={t.permiso === true ? undefined : 'pendiente'}>
+          <a class:list={['tel', { app: t.app }]} href={t.url} target="_blank" rel="noopener" data-evento="ver_trabajo">
+            <span class="m"><Foto src={capturas[t.foto]} anchos={[360, 540, 800]} sizes="(min-width: 560px) 24vw, 45vw" alt={t.app ? `Pantalla de la app de ${t.nombre}` : `Pantalla del sitio de ${t.nombre}`} /></span>
+            {t.app && <span class="marbete">App</span>}
+            <b>{t.nombre}</b><span>{t.tipo}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="qs" id="quienes-somos">
+    <div class="qs-d">
+      <div><p class="cj">{T.quienes.arriba}</p><h2>{T.quienes.titulo}</h2></div>
+      <div><p class="tx">{T.quienes.texto}</p><ul class="palabras">{T.quienes.palabras.map((w) => <li>{w}</li>)}</ul></div>
+    </div>
+  </section>
+
+  <section class="sec pasos" id="como">
+    <h2>{T.pasos.titulo}</h2>
+    <ol class="p22">
+      {T.pasos.lista.map((p, i) => <li><span class={`bola b${i + 1}`} aria-hidden="true">{i + 1}</span><b>{p.t}</b><p>{p.d}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="sec pregs" id="preguntas">
+    <h2>{T.preguntas}</h2>
+    <div class="faq">
+      {preguntas.map((q) => (
+        <details id={`p-${q.clave}`}><summary class="mas-menos">{q.p}<span><Icono n="mas" class="mas" /><Icono n="menos" class="menos" /></span></summary><p>{q.r}</p></details>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,86 @@
+# Publica arrecifemkt.com.mx. Corre solo:
+#   · cada vez que algo llega a «main»,
+#   · el 17-dic a las 00:07 (se quita la oferta) y el 26-dic a las 00:07 (se quita la Navidad),
+#   · o a mano: Actions → «Publicar arrecifemkt.com.mx» → Run workflow, eligiendo el modo.
+# Antes de publicar revisa todo; si algo falla, no publica y el sitio de antes se queda como estaba.
+name: Publicar arrecifemkt.com.mx
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: Qué sitio publicar («auto» = el que toca por la fecha)
+        type: choice
+        default: auto
+        options: [auto, navidad, navidad-sin-oferta, normal]
+  schedule: # en UTC; la Ciudad de México va 6 horas atrás
+    - cron: '7 6 17 12 *'   # 17-dic 00:07: se quita la oferta
+    - cron: '37 6 17 12 *'  # segundo intento
+    - cron: '7 6 26 12 *'   # 26-dic 00:07: se quita la Navidad
+    - cron: '37 6 26 12 *'  # segundo intento
+    - cron: '7 14 26 12 *'  # 26-dic 08:07: último intento
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  MODO: ${{ inputs.modo || 'auto' }}
+  PUBLICAR: '1' # revisión estricta: un hueco en el aviso de privacidad detiene la publicación
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      modo: ${{ steps.modo.outputs.modo }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Las fechas de la temporada
+        run: npm test
+      - id: modo
+        name: Qué sitio toca hoy
+        run: echo "modo=$(node scripts/modo.mjs)" >> "$GITHUB_OUTPUT"
+      - name: Construir y revisar
+        run: npm run build
+      - name: Probar en Chrome (14 tamaños, recorridos, fechas y peso)
+        run: npm run auditar
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  comprobar:
+    needs: [construir, publicar]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: El sitio en vivo quedó bien
+        run: node scripts/revisar-vivo.mjs --modo "${{ needs.construir.outputs.modo }}" --esperar 15

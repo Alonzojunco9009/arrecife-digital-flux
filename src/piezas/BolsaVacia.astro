@@ -1,0 +1,11 @@
+---
+import { T } from '../textos';
+import { enlace, mensajes } from '../datos/whatsapp';
+import Icono from './Icono.astro';
+---
+<dialog class="hojab sin-foto" id="bolsa-vacia" aria-labelledby="bolsa-titulo">
+  <button type="button" class="cerrar" data-cierra aria-label="Cerrar"><Icono n="x" /></button>
+  <h2 id="bolsa-titulo">{T.bolsaVacia.titulo}</h2>
+  <a class="btn an" href="/#tienda" data-tab="tienda">{T.bolsaVacia.boton}</a>
+  <a class="btn an lo" data-wa="bolsa" href={enlace(mensajes.general)} target="_blank" rel="noopener"><Icono n="wa" />{T.bolsaVacia.escribenos}</a>
+</dialog>

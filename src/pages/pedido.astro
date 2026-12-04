@@ -1,0 +1,59 @@
+---
+import Cierre from '@capa/piezas/Cierre.astro';
+import DetallePedido from '@capa/piezas/DetallePedido.astro';
+import FotoPedido from '@capa/piezas/FotoPedido.astro';
+import { capa } from '@capa/capa';
+import { M } from '../textos/mensajes';
+import Base from '../piezas/Base.astro';
+import Icono from '../piezas/Icono.astro';
+import { empresa } from '../datos/empresa';
+import { PRECIO_LISTA, cuenta, pesos } from '../datos/precios';
+import { incluidos } from '../datos/productos';
+import { dePedido, enlace } from '../datos/whatsapp';
+import { T } from '../textos';
+
+const oferta = M.precio();
+const hoy = cuenta(oferta ?? PRECIO_LISTA);
+const lista = cuenta(PRECIO_LISTA);
+/** Con oferta van los dos precios escritos: si la fecha pasa, el navegador enseña el regular. */
+const precio = (cual: 'subtotal' | 'iva' | 'total', centavos: boolean) => ({ hoy: pesos(hoy[cual], centavos), lista: pesos(lista[cual], centavos) });
+const sub = precio('subtotal', true);
+const iva = precio('iva', true);
+const total = precio('total', false);
+const wa = enlace(dePedido());
+---
+<Base pagina="pedido" flota={false}>
+  <ol class="prog" aria-label="Pasos">
+    {T.pedido.pasos.map((p, i) => <li class:list={[{ ok: i === 0, on: i === 1 }]} aria-current={i === 1 ? 'step' : undefined}><i aria-hidden="true">{i === 0 ? '✓' : i + 1}</i>{p}</li>)}
+  </ol>
+  <section class="pago">
+    <h1>{T.pedido.titulo}</h1>
+    <div class="pago-d">
+      <div class="que">
+        <div class="it">
+          <a class="f" href="/landing-page/" aria-label="Ver la landing page"><FotoPedido /></a>
+          <div><b>Landing page</b><DetallePedido /><span class="d">{T.pedido.cantidad}</span></div>
+          <em>{oferta ? <><span data-oferta>{sub.hoy}</span><span data-regular>{sub.lista}</span></> : sub.hoy}</em>
+        </div>
+        <ul class="reg">{incluidos.map((p) => <li>{p.nombre}<em>{T.pedido.incluido}</em></li>)}</ul>
+        <p class="gusto" data-gusto hidden><b>{T.pedido.gusto}:</b> <span data-gusto-lista></span></p>
+      </div>
+      <div class="cuanto">
+        <dl class="res">
+          <div><dt>{T.pedido.subtotal}</dt><dd>{oferta ? <><span data-oferta>{sub.hoy}</span><span data-regular>{sub.lista}</span></> : sub.hoy}</dd></div>
+          <div><dt>{T.pedido.iva}</dt><dd>{oferta ? <><span data-oferta>{iva.hoy}</span><span data-regular>{iva.lista}</span></> : iva.hoy}</dd></div>
+          <div class="tot"><dt>{T.pedido.total}</dt><dd>{oferta ? <><span data-oferta>{total.hoy}</span><span data-regular>{total.lista}</span></> : total.hoy}<small>MXN</small></dd></div>
+        </dl>
+        <p class="nota" set:html={T.pedido.nota} />
+        <a class="btn an mandar" data-mandar data-wa="pedido" data-pedido href={wa} target="_blank" rel="noopener"><Icono n={capa.nombre ? 'mono' : 'wa'} />{T.pedido.boton}</a>
+        <div class="wa"><Icono n="wa" /><span>{T.pedido.aviso}</span></div>
+        <div class="otras">
+          <button type="button" class="copia" data-copiar><Icono n="copiar" /><span>{T.pedido.copiar}</span></button>
+          <p class="nota">{T.pedido.oEscribe} <a class="toca" href={`tel:${empresa.telefonoLargo.replace(/\s/g, '')}`}>{empresa.telefono}</a></p>
+        </div>
+        <p class="oculto" aria-live="polite" data-aviso-copia></p>
+      </div>
+    </div>
+  </section>
+  <Cierre slot="ventanas" />
+</Base>

@@ -1,0 +1,32 @@
+---
+import Roto from '@capa/piezas/Roto.astro';
+import logo from '../fotos/logo-claro.svg';
+import { empresa } from '../datos/empresa';
+import { enlace, mensajes } from '../datos/whatsapp';
+import { T } from '../textos';
+---
+<footer class="pie" id="pie" data-pie>
+  <Roto />
+  <div class="dentro">
+    <div class="cabeza-pie">
+      <a class="marca toca" href="/" aria-label={`${empresa.nombre}, inicio`}><img src={logo.src} width="438" height="107" alt="" loading="lazy" /></a>
+      <p class="fr">{T.pie.frase}</p>
+    </div>
+    <div class="col">
+      <nav aria-label="Secciones">
+        <a href="/#tienda" data-tab="tienda">{T.menu.tienda}</a>
+        <a href="/?ver=servicios#tienda" data-tab="servicios">{T.menu.servicios}</a>
+        <a href="/servicios/">{T.menu.quienes}</a>
+        <a href="/#preguntas">{T.menu.preguntas}</a>
+      </nav>
+      <nav aria-label="Contacto">
+        <a href={enlace(mensajes.general)} data-wa="pie" target="_blank" rel="noopener">WhatsApp {empresa.telefono}</a>
+        <a href={empresa.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a href={empresa.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={`mailto:${empresa.correo}`}>Correo</a>
+      </nav>
+    </div>
+    <p class="cond" data-letra-chica set:html={T.pie.chica} />
+    <p class="ult"><a href="/aviso-de-privacidad/">Aviso de privacidad</a> · © 2026 {empresa.nombre}</p>
+  </div>
+</footer>

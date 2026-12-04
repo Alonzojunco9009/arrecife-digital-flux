@@ -1,0 +1,5 @@
+---
+import Foto from '../../../piezas/Foto.astro';
+import { describe, fotos } from '../fotos';
+---
+<Foto src={fotos.pagina} anchos={[480, 780, 1170]} sizes="(min-width: 900px) 520px, 100vw" alt={describe.pagina} urgente prioridad="high" />

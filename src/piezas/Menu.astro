@@ -1,0 +1,29 @@
+---
+import logo from '../fotos/logo-claro.svg';
+import { empresa } from '../datos/empresa';
+import { enlace, mensajes } from '../datos/whatsapp';
+import { productos } from '../datos/productos';
+import { servicios } from '../datos/servicios';
+import { T } from '../textos';
+import Icono from './Icono.astro';
+---
+<dialog class="menu" id="menu" aria-label="Menú">
+  <div class="arr">
+    <img class="m" src={logo.src} width="438" height="107" alt={empresa.nombre} loading="lazy" />
+    <button type="button" class="cerrar" data-cierra aria-label="Cerrar el menú"><Icono n="x" /></button>
+  </div>
+  <nav aria-label="Menú">
+    <a class="ren" href="/#tienda" data-tab="tienda">{T.menu.tienda}<small>{productos.length}</small></a>
+    <a class="ren" href="/?ver=servicios#tienda" data-tab="servicios">{T.menu.servicios}<small>{servicios.length}</small></a>
+    <a class="ren" href="/senales/">{T.menu.senales}</a>
+    <a class="ren" href="/#como">{T.menu.pasos}</a>
+    <a class="ren" href="/#preguntas">{T.menu.preguntas}</a>
+    <a class="ren" href="/servicios/">{T.menu.quienes}</a>
+  </nav>
+  <a class="btn cl an" data-wa="menu" href={enlace(mensajes.general)} target="_blank" rel="noopener"><Icono n="wa" />{T.menu.escribenos}</a>
+  <div class="red">
+    <a href={empresa.instagram} target="_blank" rel="noopener">Instagram</a>
+    <a href={empresa.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a href={`mailto:${empresa.correo}`}>Correo</a>
+  </div>
+</dialog>

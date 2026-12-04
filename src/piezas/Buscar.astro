@@ -1,0 +1,30 @@
+---
+import { getImage } from 'astro:assets';
+import { fotos } from '@capa/fotos';
+import { productos } from '../datos/productos';
+import { servicios } from '../datos/servicios';
+import { enlace, mensajes } from '../datos/whatsapp';
+import { T } from '../textos';
+import Icono from './Icono.astro';
+// Una miniatura por resultado. Sólo bajan cuando alguien abre el buscador.
+const claves = [...new Set([...servicios, ...productos].map((x) => x.foto))];
+const minis = Object.fromEntries(await Promise.all(claves.map(async (c) => [c, (await getImage({ src: fotos[c], width: 112, height: 112, fit: 'cover', format: 'webp', quality: 62 })).src])));
+const rotulos = { servicios: T.busqueda.servicios, tienda: T.busqueda.tienda, preguntas: T.busqueda.preguntas, incluido: T.busqueda.incluido, preguntar: T.busqueda.preguntar };
+---
+<dialog class="buscar" id="buscar" aria-label={T.buscadorCorto} data-rotulos={JSON.stringify(rotulos)} data-minis={JSON.stringify(minis)}>
+  <div class="tope">
+    <label class="cam"><Icono n="lupa" /><span class="oculto">{T.buscador}</span><input type="search" id="q" data-q placeholder={T.buscadorCorto} autocomplete="off" enterkeyhint="search" maxlength="60" /></label>
+    <button type="button" class="cerrar" data-cierra aria-label="Cerrar el buscador"><Icono n="x" /></button>
+  </div>
+  <div class="cuerpo">
+    <p class="oculto" data-aviso-busqueda aria-live="polite"></p>
+    <div data-resultados></div>
+    <div class="no">
+      <b>{T.busqueda.no}</b>
+      <a class="btn an" data-wa="buscador" data-wa-busqueda href={enlace(mensajes.general)} target="_blank" rel="noopener"><Icono n="wa" /><span data-texto-busqueda>{T.ventana.preguntar}</span></a>
+    </div>
+  </div>
+  <template data-molde-renglon><a class="rr"><span class="tx"></span></a></template>
+  <template data-icono-wa><Icono n="wa" /></template>
+  <template data-icono-ir><Icono n="adelante" /></template>
+</dialog>

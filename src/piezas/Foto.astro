@@ -1,0 +1,32 @@
+---
+// Una foto en AVIF y WebP, en varios anchos, con su alto escrito para que nada brinque.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  anchos: number[];
+  sizes: string;
+  alt?: string;
+  /** Se ve al entrar: no espera a que bajen. */
+  urgente?: boolean;
+  prioridad?: 'high' | 'low';
+  class?: string;
+  calidad?: number;
+  id?: string;
+  [dato: `data-${string}`]: string | boolean | undefined;
+}
+const { src, anchos, sizes, alt = '', urgente = false, prioridad, class: clase, calidad = 55, id, ...resto } = Astro.props;
+const hay = [...new Set(anchos.map((w) => Math.min(w, src.width)))].sort((a, b) => a - b);
+const tira = async (format: 'avif' | 'webp', quality: number) => {
+  const salen = await Promise.all(hay.map((width) => getImage({ src, width, format, quality })));
+  return { set: salen.map((s, i) => `${s.src} ${hay[i]}w`).join(', '), src: salen[salen.length - 1].src };
+};
+const avif = import.meta.env.SIN_AVIF ? null : await tira('avif', calidad);
+const webp = await tira('webp', calidad + 17);
+---
+<picture class={clase} id={id} {...resto}>
+  {avif && <source type="image/avif" srcset={avif.set} sizes={sizes} />}
+  <img src={webp.src} srcset={webp.set} sizes={sizes} width={src.width} height={src.height} alt={alt}
+    loading={urgente ? 'eager' : 'lazy'} decoding="async" fetchpriority={prioridad} />
+</picture>
